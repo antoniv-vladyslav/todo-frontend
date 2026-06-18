@@ -22,7 +22,7 @@ export function ListsGrid() {
       </div>
 
       {isLoading && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           {Array.from({ length: 3 }).map((_, index) => (
             <Skeleton key={index} className="h-32 rounded-xl" />
           ))}
@@ -40,7 +40,7 @@ export function ListsGrid() {
       )}
 
       {lists && lists.length > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           {lists.map((list) => (
             <ListCard
               key={list.id}

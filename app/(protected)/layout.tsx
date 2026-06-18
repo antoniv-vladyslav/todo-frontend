@@ -11,7 +11,7 @@ export default function ProtectedLayout({
     <AuthGuard>
       <div className="min-h-svh">
         <Header />
-        <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+        <main className="w-full px-6 py-8">{children}</main>
       </div>
     </AuthGuard>
   );
