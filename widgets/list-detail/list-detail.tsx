@@ -7,6 +7,8 @@ import { useGetListQuery } from '@/entities/list/api/list-api';
 import { RoleBadge } from '@/shared/ui/role-badge';
 import { ListActions } from '@/features/list/ui/list-actions';
 import { TaskBoard } from '@/widgets/task-board/task-board';
+import { MembersPanel } from '@/widgets/members-panel/members-panel';
+import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export function ListDetail({ listId }: { listId: string }) {
@@ -58,6 +60,10 @@ export function ListDetail({ listId }: { listId: string }) {
       </div>
 
       <TaskBoard listId={listId} canManage={canManageTasks} />
+
+      <Separator />
+
+      <MembersPanel listId={listId} canManage={list.isOwner} />
     </div>
   );
 }
