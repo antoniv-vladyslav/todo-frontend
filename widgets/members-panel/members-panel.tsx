@@ -3,6 +3,7 @@
 import { useGetMembersQuery } from '@/entities/member/api/member-api';
 import { MemberRow } from '@/entities/member/ui/member-row';
 import { AddMemberDialog } from '@/features/member/ui/add-member-dialog';
+import { MemberActions } from '@/features/member/ui/member-actions';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export function MembersPanel({
@@ -36,7 +37,15 @@ export function MembersPanel({
       {members && (
         <div className="space-y-2">
           {members.map((member) => (
-            <MemberRow key={member.id} member={member} />
+            <MemberRow
+              key={member.id}
+              member={member}
+              actions={
+                canManage && !member.isOwner ? (
+                  <MemberActions listId={listId} member={member} />
+                ) : undefined
+              }
+            />
           ))}
         </div>
       )}
