@@ -42,22 +42,26 @@ const baseQueryWithReauth: BaseQueryFn<
     return result;
   }
 
-  if (!refreshRequest) {
-    refreshRequest = rawBaseQuery(
-      {
-        url: '/auth/refresh',
-        method: 'POST',
-        headers: { authorization: `Bearer ${refreshToken}` },
-      },
-      api,
-      extraOptions,
+  let request = refreshRequest;
+  if (!request) {
+    request = Promise.resolve(
+      rawBaseQuery(
+        {
+          url: '/auth/refresh',
+          method: 'POST',
+          headers: { authorization: `Bearer ${refreshToken}` },
+        },
+        api,
+        extraOptions,
+      ),
     ).then((refreshResult) => {
       refreshRequest = null;
       return refreshResult;
     });
+    refreshRequest = request;
   }
 
-  const refreshResult = await refreshRequest;
+  const refreshResult = await request;
 
   if (refreshResult.data) {
     authStorage.setTokens(refreshResult.data as AuthTokens);

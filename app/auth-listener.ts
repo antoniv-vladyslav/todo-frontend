@@ -1,5 +1,9 @@
-import { createListenerMiddleware, isAnyOf } from '@reduxjs/toolkit';
-import { authApi } from '@/features/auth/api/auth-api';
+import {
+  createListenerMiddleware,
+  isAnyOf,
+  type UnknownAction,
+} from '@reduxjs/toolkit';
+import { authApi, type AuthResponse } from '@/features/auth/api/auth-api';
 import { loggedOut } from '@/features/auth/model/auth-slice';
 import { authStorage } from '@/shared/lib/auth-storage';
 
@@ -10,11 +14,9 @@ authListener.startListening({
     authApi.endpoints.login.matchFulfilled,
     authApi.endpoints.register.matchFulfilled,
   ),
-  effect: (action) => {
-    authStorage.setTokens({
-      accessToken: action.payload.accessToken,
-      refreshToken: action.payload.refreshToken,
-    });
+  effect: (action: UnknownAction) => {
+    const { accessToken, refreshToken } = action.payload as AuthResponse;
+    authStorage.setTokens({ accessToken, refreshToken });
   },
 });
 
