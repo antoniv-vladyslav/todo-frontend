@@ -3,6 +3,7 @@
 import { useGetListsQuery } from '@/entities/list/api/list-api';
 import { ListCard } from '@/entities/list/ui/list-card';
 import { CreateListDialog } from '@/features/list/ui/create-list-dialog';
+import { ListActions } from '@/features/list/ui/list-actions';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export function ListsGrid() {
@@ -41,7 +42,11 @@ export function ListsGrid() {
       {lists && lists.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {lists.map((list) => (
-            <ListCard key={list.id} list={list} />
+            <ListCard
+              key={list.id}
+              list={list}
+              actions={list.isOwner ? <ListActions list={list} /> : undefined}
+            />
           ))}
         </div>
       )}
