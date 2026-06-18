@@ -8,6 +8,7 @@ import {
 } from '@/entities/task/api/task-api';
 import { TaskItem } from '@/entities/task/ui/task-item';
 import { TaskFormDialog } from '@/features/task/ui/task-form-dialog';
+import { TaskActions } from '@/features/task/ui/task-actions';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -62,6 +63,7 @@ export function TaskBoard({
               onToggle={(completed) =>
                 toggleTask({ listId, taskId: task.id, completed })
               }
+              actions={canManage ? <TaskActions task={task} /> : undefined}
             />
           ))}
         </div>
